@@ -4,7 +4,7 @@ A small, dependency-free wrapper for browser `localStorage` with optional expira
 
 ## Installation
 
-Version 1.0.4 adds safe server-side imports and preserves unrecognized storage entries. To try these fixes before the npm release, load the local `index.js` from this repository.
+Version 1.0.4 adds safe server-side imports and preserves unrecognized storage entries.
 
 ### npm and CommonJS
 
@@ -18,10 +18,10 @@ const LS = require('expired-localstorage');
 
 ### Browser script
 
-Load `index.js` to expose `window.LS`. This example uses version 1.0.3 on unpkg.
+Load `index.js` to expose `window.LS`. This example uses version 1.0.4 on unpkg.
 
 ```html
-<script src="https://unpkg.com/expired-localstorage@1.0.3/index.js"></script>
+<script src="https://unpkg.com/expired-localstorage@1.0.4/index.js"></script>
 ```
 
 ## Usage
