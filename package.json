@@ -3,6 +3,10 @@
   "version": "1.0.3",
   "description": "A library of cache based on localStorage that supports expired storage.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "src/index.js"
+  ],
   "scripts": {
     "test": "node --test",
     "watch": "gulp watch",
@@ -25,7 +29,7 @@
   },
   "homepage": "https://github.com/AmoyDreamer/expired-localstorage#readme",
   "devDependencies": {
-    "gulp": "^4.0.2",
+    "gulp": "^5.0.1",
     "gulp-uglify": "^3.0.2"
   }
 }
