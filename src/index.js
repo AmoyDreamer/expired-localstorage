@@ -16,21 +16,29 @@
     } else {
         this.LS = LS;
     }
-    var store = window.localStorage;
     /**
      * @desc: Get value from localStorage
      * @param: {String} key -> key name.(required)
      */
     LS.get = function(key) {
-        var obj = store.getItem(key) ? JSON.parse(store.getItem(key)) : void 0
-        if (obj === undefined) return void 0
-        //There are non-standard data structure or expired data
-        if (typeof obj !== 'object' || obj === null || obj.value === undefined || obj.expires === undefined || typeof obj.expires !== 'number' || this.isExpired(obj.expires)) {
-            //Remove old data structure or expired data
-            this.remove(key);
-            return void 0
+        var raw = window.localStorage.getItem(key);
+        if (!raw) return;
+
+        // Other applications may use the same storage. Leave unknown data intact.
+        var obj;
+        try {
+            obj = JSON.parse(raw);
+        } catch (error) {
+            return;
         }
-        return obj.value
+        if (obj === null || typeof obj !== 'object' ||
+            obj.value === undefined || typeof obj.expires !== 'number') return;
+
+        if (this.isExpired(obj.expires)) {
+            this.remove(key);
+            return;
+        }
+        return obj.value;
     }
     /**
      * @desc: Set value by localStorage
@@ -46,20 +54,20 @@
             value: value,
             expires: expires
         });
-        store.setItem(key, obj)
+        window.localStorage.setItem(key, obj)
     }
     /**
      * @desc: Remove data from localStorage
      * @param: {String} key -> key name.(required)
      */
     LS.remove = function(key) {
-        store.removeItem(key)
+        window.localStorage.removeItem(key)
     }
     /**
-     * @desc: Clear all cached data
+     * @desc: Clear all localStorage keys for this origin
      */
     LS.clear = function() {
-        store.clear()
+        window.localStorage.clear()
     }
     /**
      * @desc: Determine whether the current key is expired
